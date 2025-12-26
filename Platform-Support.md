@@ -25,8 +25,8 @@ This document tracks feature availability across all supported platforms.
 | File transcription | ✅ | ✅ | ✅ | - |
 | Audio input (microphone) | ✅ | ✅ | ✅ | - |
 | Clipboard copy | ✅ | ✅ | ✅ | - |
-| Auto-paste text | ✅ | 🔶 | 🔶 | - |
-| Hotkey trigger | ✅ | 🔶 | 🔶 | - |
+| Auto-paste text | ✅ | ✅ | ✅ | - |
+| Hotkey trigger | ✅ | ✅ | ✅ | - |
 | Configuration file | ✅ | ✅ | ✅ | - |
 | CLI commands | ✅ | ✅ | ✅ | - |
 
@@ -60,10 +60,8 @@ This document tracks feature availability across all supported platforms.
 |---------|-------|-------|---------|-------|
 | Daemon mode | ✅ | ✅ | ✅ | - |
 | D-Bus control | ✅ | N/A | N/A | - |
-| IPC control (pipes/socket) | N/A | ❌ | ❌ | [#135](https://github.com/claymore666/openhush/issues/135) |
-| Systemd service | ✅ | N/A | N/A | - |
-| LaunchAgent | N/A | ❌ | N/A | [#133](https://github.com/claymore666/openhush/issues/133) |
-| Windows Service | N/A | N/A | ❌ | [#132](https://github.com/claymore666/openhush/issues/132) |
+| IPC control (pipes/socket) | N/A | ✅ | ✅ | Closed |
+| Autostart (service install) | ✅ | ✅ | ✅ | Closed |
 
 ---
 
@@ -155,19 +153,15 @@ This document tracks feature availability across all supported platforms.
    - Firejail profile for any distro
    - Runtime sandbox detection
 
-### Medium Priority (v0.7.0)
+5. ~~**IPC Control for Windows/macOS**~~ ✅
+   - Unix sockets for macOS, named pipes for Windows
+   - `openhush status` and `openhush stop` now work on all platforms
 
-4. **IPC Control for Windows/macOS** ([#135](https://github.com/claymore666/openhush/issues/135))
-   - D-Bus alternative using named pipes (Windows) or Unix sockets (macOS)
-   - Enable `openhush status`, `openhush stop` commands
-
-5. **Windows Service** ([#132](https://github.com/claymore666/openhush/issues/132))
-   - Auto-start on login
-   - Background operation without console window
-
-6. **macOS LaunchAgent** ([#133](https://github.com/claymore666/openhush/issues/133))
-   - Auto-start on login
-   - Proper macOS service lifecycle
+6. ~~**Autostart Service**~~ ✅
+   - Linux: systemd user service
+   - macOS: LaunchAgent
+   - Windows: Registry Run key
+   - `openhush service install/uninstall/status` commands
 
 ### Low Priority (Future)
 
